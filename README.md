@@ -17,7 +17,7 @@ Requisitos: Windows x64, Stremio Desktop 6 com player interno `stremio-shell-ng`
 
 Abra o **PowerShell** normal (sem administrador) e cole:
 
-`irm https://raw.githubusercontent.com/eronGreco/stremio-animejanai-rife/main/install.ps1 | iex`
+`irm https://raw.githubusercontent.com/eronGreco/stremio-animejanai-rife/v1.0.0/install.ps1 | iex`
 
 O script baixa os componentes diretamente das versões oficiais, confere SHA-256, configura o player do Stremio, compila o controlador com o .NET do Windows e cria um atalho de inicialização. Ele faz cópia da DLL e da configuração anteriores. O primeiro download é grande e a preparação do runtime NVIDIA pode levar alguns minutos.
 
@@ -39,7 +39,7 @@ Os arquivos grandes desses projetos não são copiados para este repositório. O
 
 Abra o PowerShell e execute:
 
-`irm https://raw.githubusercontent.com/eronGreco/stremio-animejanai-rife/main/uninstall.ps1 | iex`
+`irm https://raw.githubusercontent.com/eronGreco/stremio-animejanai-rife/v1.0.0/uninstall.ps1 | iex`
 
 O comando restaura os arquivos anteriores quando ainda são os arquivos alterados pelo instalador, remove o atalho de inicialização e preserva a pasta com os backups. Confira `%LOCALAPPDATA%\Stremio-RIFE\backup` antes de excluir a pasta.
 
