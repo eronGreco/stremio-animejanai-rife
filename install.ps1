@@ -98,10 +98,10 @@ $rootForward = $root.Replace('\','/')
 $luaRoot = ConvertTo-Json -InputObject $rootForward -Compress
 $lua = [IO.File]::ReadAllText((Join-Path $root 'templates\stremio-rife-on-load.lua')).Replace('__ROOT_JSON__', $luaRoot)
 [IO.File]::WriteAllText((Join-Path $root 'stremio-rife-on-load.lua'), $lua, (New-Object System.Text.UTF8Encoding($false)))
-$mpvConfig = "log-file=$rootForward/test/stremio-internal.log" + [Environment]::NewLine +
+$mpvConfig = "log-file=`"$rootForward/test/stremio-internal.log`"" + [Environment]::NewLine +
     "hwdec=nvdec" + [Environment]::NewLine + "vo=gpu" + [Environment]::NewLine +
     "gpu-api=d3d11" + [Environment]::NewLine +
-    "script=$rootForward/stremio-rife-on-load.lua" + [Environment]::NewLine
+    "script=`"$rootForward/stremio-rife-on-load.lua`"" + [Environment]::NewLine
 [IO.File]::WriteAllText((Join-Path $root 'stremio-rife-internal.conf'), $mpvConfig)
 [IO.File]::WriteAllText((Join-Path $root 'stremio-path.txt'), $stremio)
 if (!(Test-Path (Join-Path $root 'player-mode.txt'))) { [IO.File]::WriteAllText((Join-Path $root 'player-mode.txt'), '1,3') }
@@ -119,6 +119,7 @@ if ($StageOnly) {
 
 # Instala o runtime TensorRT exigido pelas GPUs e perfis que não usam kernels nativos.
 $manifest = Get-Content (Join-Path $player 'manifest.json') -Raw | ConvertFrom-Json
+[IO.File]::WriteAllText((Join-Path $player 'aji-runtime.conf'), 'store = runtime')
 Write-Host 'Preparando o runtime NVIDIA (pode levar alguns minutos)...'
 & (Join-Path $player 'aji-runtime.exe') ensure --app-id stremio-rife --per-copy --app-path (Join-Path $player 'mpv.exe') --index $manifest.runtime.index_url --index-sha256 $manifest.runtime.index_sha256 --want trt --gpus auto --aji-dir (Join-Path $player 'animejanai\inference') --progress lines
 if ($LASTEXITCODE -ne 0) { throw "Falha ao instalar o runtime NVIDIA ($LASTEXITCODE)" }
