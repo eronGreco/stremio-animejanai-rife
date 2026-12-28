@@ -11,7 +11,7 @@ $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $version = '3.12.5'
-$repo = 'https://raw.githubusercontent.com/eronGreco/stremio-animejanai-rife/v1.0.0'
+$repo = 'https://raw.githubusercontent.com/eronGreco/stremio-animejanai-rife/v1.0.1'
 $upstream = "https://github.com/the-database/mpv-AnimeJaNai/releases/download/$version"
 $root = [IO.Path]::GetFullPath($InstallDir).TrimEnd('\')
 $player = Join-Path $root "AnimeJaNai\mpv-upscale-2x_animejanai-v$version"
