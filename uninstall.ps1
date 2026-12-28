@@ -9,6 +9,9 @@ $stremio = [IO.File]::ReadAllText($marker).Trim()
 $stremioDll = Join-Path (Split-Path $stremio) 'libmpv-2.dll'
 $custom = Join-Path $root 'AnimeJaNai\mpv-upscale-2x_animejanai-v3.12.5\libmpv-2.dll'
 $backup = Join-Path $root 'backup\stremio-libmpv-original.dll'
+$updated = Get-ChildItem (Join-Path $root 'backup') -Filter 'libmpv-2.dll.updated-*' -ErrorAction SilentlyContinue |
+    Sort-Object CreationTimeUtc -Descending | Select-Object -First 1
+if ($updated) { $backup = $updated.FullName }
 $config = Join-Path $env:APPDATA 'stremio\mpv-config.txt'
 $oldConfig = Join-Path $root 'backup\mpv-config-original.txt'
 $noConfig = Join-Path $root 'backup\mpv-config-original-missing'
@@ -39,5 +42,5 @@ if (Test-Path $runtime) {
     & $runtime unref --app-id stremio-rife --per-copy --app-path (Join-Path (Split-Path $runtime) 'mpv.exe')
 }
 if ($wasRunning) { Start-Process $stremio }
-Write-Host "Integração removida. Arquivos do Stremio restaurados quando ainda eram os instalados por este projeto."
+Write-Host "Integração removida. A DLL oficial mais recente salva foi restaurada quando aplicável."
 Write-Host "Pasta de instalação preservada para recuperar cópias de segurança: $root"
